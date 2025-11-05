@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP4 to MP3 Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 MP4 to MP3 Converter</h1>
+            <p class="subtitle">Convert your video files to audio format instantly</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & Drop MP4 file here</h3>
+                    <p>or</p>
+                    <button class="browse-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                    <input type="file" id="fileInput" accept="video/mp4,video/*" hidden>
+                    <p class="file-info">Supported: MP4, AVI, MOV, MKV</p>
+                </div>
+            </div>
+
+            <div class="file-preview" id="filePreview" style="display: none;">
+                <div class="preview-card">
+                    <div class="file-icon">🎬</div>
+                    <div class="file-details">
+                        <h4 id="fileName">filename.mp4</h4>
+                        <p id="fileSize">0 MB</p>
+                    </div>
+                    <button class="remove-btn" id="removeBtn">✕</button>
+                </div>
+            </div>
+
+            <div class="conversion-settings" id="conversionSettings" style="display: none;">
+                <h3>Conversion Settings</h3>
+                <div class="settings-group">
+                    <label for="quality">Audio Quality:</label>
+                    <select id="quality">
+                        <option value="128">128 kbps (Standard)</option>
+                        <option value="192" selected>192 kbps (High)</option>
+                        <option value="256">256 kbps (Very High)</option>
+                        <option value="320">320 kbps (Maximum)</option>
+                    </select>
+                </div>
+                <button class="convert-btn" id="convertBtn">
+                    <span>Convert to MP3</span>
+                </button>
+            </div>
+
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing: 0%</p>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="success-message">
+                    <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <h3>Conversion Complete!</h3>
+                    <p>Your MP3 file is ready</p>
+                </div>
+                <div class="audio-player">
+                    <audio id="audioPreview" controls></audio>
+                </div>
+                <button class="download-btn" id="downloadBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download MP3
+                </button>
+                <button class="new-conversion-btn" id="newConversionBtn">Convert Another File</button>
+            </div>
+        </main>
+
+        <footer>
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">🔒</span>
+                    <p>100% Secure</p>
+                    <small>Files processed locally</small>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    <p>Fast Conversion</p>
+                    <small>High-speed processing</small>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🆓</span>
+                    <p>Free Forever</p>
+                    <small>No limits or fees</small>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
